@@ -8,5 +8,5 @@ local_path_override(
     path = "../..",
 )
 
-bazel_dep(name = "bazel_lib", version = "3.3.1")
+bazel_dep(name = "bazel_lib", version = "3.8.0")
 bazel_dep(name = "tar.bzl", version = "0.10.5")
