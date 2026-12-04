@@ -119,14 +119,14 @@ $COREUTILS touch "$OUTPUT/ingest/.keep"
         },
         mnemonic = "WorkaroundBuildX",
     )
-    files = depset([output])
+
     return [
         DefaultInfo(
-            files = files,
+            files = depset([output]),
             runfiles = ctx.attr.layout[DefaultInfo].default_runfiles,
         ),
         BuildXContextInfo(
-            files = files,
+            files = depset([output], transitive = [ctx.attr.layout[DefaultInfo].files]),
             store = "oci-layout://{}".format(output.path),
         ),
     ]
