@@ -19,6 +19,7 @@ def _oci_layout_context_carries_layout_test_impl(ctx):
 
     # buildx_build stages only the context's files: without the layout, its symlinks dangle.
     asserts.true(env, layout in context_files, "{} not in {}".format(layout, context_files))
+    asserts.equals(env, 1, len(target[DefaultInfo].files.to_list()))
     return analysistest.end(env)
 
 _oci_layout_context_carries_layout_test = analysistest.make(
