@@ -1,5 +1,5 @@
 {
-  "homepage": "https://github.com/aspect-build/rules_buildx",
+  "homepage": "https://github.com/bazel-contrib/rules_buildx",
   "maintainers": [
     {
       "email": "thesayyn@gmail.com",
@@ -19,7 +19,10 @@
       "name": "Adam Cozzette"
     }
   ],
-  "repository": ["github:aspect-build/rules_buildx"],
+  "repository": [
+    "github:bazel-contrib/rules_buildx",
+    "github:aspect-build/rules_buildx"
+  ],
   "versions": [],
   "yanked_versions": {}
 }

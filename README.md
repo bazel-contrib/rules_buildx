@@ -24,7 +24,7 @@ hermetic practices.
 # Installation
 
 Follow instructions from the release you wish to use:
-<https://github.com/aspect-build/rules_buildx/releases>
+<https://github.com/bazel-contrib/rules_buildx/releases>
 
 ## Requirements
 
