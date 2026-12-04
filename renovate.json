@@ -14,9 +14,15 @@
   "rebaseWhen": "conflicted",
   "prConcurrentLimit": 1,
   "branchConcurrentLimit": 1,
+  "separateMajorMinor": true,
   "packageRules": [
     {
       "matchFileNames": ["MODULE.bazel"],
+      "enabled": false
+    },
+    {
+      "matchFileNames": ["e2e/smoke/**"],
+      "matchDatasources": ["docker"],
       "enabled": false
     }
   ]
