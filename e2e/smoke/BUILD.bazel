@@ -166,7 +166,6 @@ buildx_build(
     }),
 )
 
-# Without a sandbox, the staged copies of tree artifacts keep the read-only mode Bazel gives them.
 buildx_build(
     name = "unsandboxed_tree_contexts",
     srcs = [":nested_context"],
