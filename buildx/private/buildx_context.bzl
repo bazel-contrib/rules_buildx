@@ -126,7 +126,6 @@ $COREUTILS touch "$OUTPUT/ingest/.keep"
             runfiles = ctx.attr.layout[DefaultInfo].default_runfiles,
         ),
         BuildXContextInfo(
-            # The context holds relative symlinks into the layout, so the layout must travel with it as an input.
             files = depset([output], transitive = [ctx.attr.layout[DefaultInfo].files]),
             store = "oci-layout://{}".format(output.path),
         ),
