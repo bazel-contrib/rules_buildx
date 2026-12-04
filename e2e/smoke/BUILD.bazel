@@ -166,6 +166,26 @@ buildx_build(
     }),
 )
 
+buildx_build(
+    name = "unsandboxed_tree_contexts",
+    srcs = [":nested_context"],
+    outs = [
+        "unsandboxed/nested.txt",
+        "unsandboxed/top.txt",
+    ],
+    build_context = {
+        "python:3.11.17-bookworm": ":python_context",
+    },
+    dockerfile = ":nested.Dockerfile",
+    execution_requirements = {"no-sandbox": "1"},
+    output_type = "local",
+    platforms = ["linux/amd64"],
+    target_compatible_with = select({
+        "@platforms//os:windows": ["@platforms//:incompatible"],
+        "//conditions:default": [],
+    }),
+)
+
 # --action_env reaches buildx: DOCKER_CONFIG is set in .bazelrc and its noProxy becomes NO_PROXY in the build.
 # srcs only puts the config in the sandbox; the Dockerfile doesn't use it.
 buildx_build(
@@ -209,5 +229,6 @@ build_test(
         ":version",
         ":external_context_test",
         ":nested_srcs",
+        ":unsandboxed_tree_contexts",
     ],
 )
