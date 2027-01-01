@@ -22,7 +22,7 @@ on:
 jobs:
   publish:
     # Must be a tag ref, not a SHA: BCR's slsa-verifier rejects attestations whose builder ref isn't refs/tags/*.
-    uses: bazel-contrib/publish-to-bcr/.github/workflows/publish.yaml@v1.2.0
+    uses: bazel-contrib/publish-to-bcr/.github/workflows/publish.yaml@v1.7.0
     with:
       tag_name: ${{ inputs.tag_name }}
       # GitHub repository which is a fork of the upstream where the Pull Request will be opened.
